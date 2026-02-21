@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Enabled Drone Thrust Measurement System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>AI-Enabled Drone Thrust Measurement System</h1>
+  </header>
+
+  <main class="main">
+    <section class="row row-top">
+      <article class="panel panel-controls">
+        <h2>CONTROLS & STATUS</h2>
+        <div class="throttle-block">
+          <label for="throttle">THROTTLE CONTROL</label>
+          <input type="range" id="throttle" min="0" max="100" value="0" class="throttle-slider">
+          <span id="throttle-value" class="throttle-value">0%</span>
+        </div>
+        <button type="button" id="emergency-stop" class="btn-emergency">EMERGENCY STOP</button>
+        <div class="status-list">
+          <div class="status-item"><span class="status-label">Arduino Nano:</span> <span id="status-arduino" class="status-value status-ok">SIM</span></div>
+          <div class="status-item"><span class="status-label">Sensors:</span> <span id="status-sensors" class="status-value status-ok">OK</span></div>
+          <div class="status-item"><span class="status-label">AI Model:</span> <span id="status-ai" class="status-value status-ok">ACTIVE</span></div>
+        </div>
+        <div id="motors-indicator" class="motors-indicator">MOTORS OFF</div>
+        <div class="csv-controls">
+          <label for="csv-file-input" class="btn-csv">Load CSV</label>
+          <input type="file" id="csv-file-input" accept=".csv" hidden>
+          <button type="button" id="export-csv-btn" class="btn-csv">Export CSV</button>
+        </div>
+      </article>
+
+      <article class="panel panel-realtime">
+        <h2>REAL-TIME DATA</h2>
+        <div class="gauges">
+          <div class="gauge-wrap">
+            <div class="gauge-label">THRUST</div>
+            <div id="gauge-thrust" class="gauge-value">0 g</div>
+            <span class="peak-hold">▲ Peak: <span id="peak-thrust">0</span> g</span>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-label">RPM</div>
+            <div id="gauge-rpm" class="gauge-value">0</div>
+          </div>
+        </div>
+        <div class="electrical">
+          <div class="electrical-item"><span class="electrical-label">VOLTAGE</span> <span id="readout-voltage">0.0 V</span> <span id="battery-pct" class="battery-pct">—%</span></div>
+          <div class="electrical-item"><span class="electrical-label">CURRENT</span> <span id="readout-current">0.0 A</span></div>
+          <div class="electrical-item"><span class="electrical-label">POWER</span> <span id="readout-power">0.0 W</span></div>
+        </div>
+      </article>
+
+      <article class="panel panel-imu">
+        <h2>IMU & AI ANALYSIS</h2>
+        <div class="imu-block">
+          <div class="imu-visual" id="imu-box"></div>
+          <div class="imu-readouts">
+            <div>PITCH: <span id="imu-pitch">0°</span></div>
+            <div>ROLL: <span id="imu-roll">0°</span></div>
+            <div>YAW: <span id="imu-yaw">0°</span></div>
+          </div>
+        </div>
+        <div class="ai-insights">
+          <div class="ai-insights-title">AI INSIGHTS</div>
+          <div class="ai-insights-content">
+            <div>Efficiency: <span id="ai-efficiency">—%</span></div>
+            <div id="ai-status">Stable Operation</div>
+            <div>Predicted Max Thrust: <span id="ai-pred-thrust">— g</span></div>
+          </div>
+        </div>
+        <button type="button" id="analyze-btn" class="btn-analyze">Run models (Analyze)</button>
+      </article>
+    </section>
+
+    <section class="row row-bottom">
+      <article class="panel panel-graph">
+        <h2>DATA LOG & GRAPHS</h2>
+        <div class="chart-container">
+          <canvas id="chart"></canvas>
+        </div>
+        <div class="log-and-send">
+          <div class="data-log-wrap">
+            <div id="data-log" class="data-log"></div>
+          </div>
+          <div class="send-row">
+            <input type="text" id="note-input" class="note-input" placeholder="Note or command">
+            <button type="button" id="send-btn" class="btn-send">Send</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="dataSim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
